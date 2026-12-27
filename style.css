@@ -1,0 +1,88 @@
+.button-container {
+    display: grid;
+    /* justify-content: center;
+    align-content: center; */
+    place-items: center;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    width: 100%;
+    height: 75%;
+    margin: 0;
+
+    button {
+        font-size: 1.3rem;
+        font-weight: 600;
+        width: 100%;
+        height: 100%;
+        max-width: 80px;
+        max-height: 80px;
+        border: none;
+        border-radius: 8px;
+    }
+}
+
+.action-btn {
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+    align-items: center;
+    width: 100%;
+    height: 10%;
+
+    button {
+        font-size: 1.3rem;
+        font-weight: 800;
+        border: none;
+        border-radius: 8px;
+        width: 100%;
+        height: 100%;
+        max-width: 80px;
+        
+
+    }
+}
+
+.display {
+    height: 15%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    input {
+        font-size: 2.5rem;
+        font-weight: 800;
+        width: 100%;
+        height: 100%;
+        border: none;
+        border-radius: 8px;
+        text-align: right;
+    }
+}
+
+.calc-container {
+    padding: 20px;
+    background-color: darkgrey;
+    display: flex;   
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 350px;
+    height: 500px;
+    gap: 1.3rem;
+    border-radius: 12px;
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+body {
+    margin: 0;
+    box-sizing: border-box;
+}
