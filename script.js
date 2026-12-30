@@ -19,15 +19,18 @@ function pushToDisplay(nilai) {
    if(nilai === ".") {
     if(display.value.slice(-1) !== "."){
         display.value += nilai
+        hasilBaruDitampilkan = false
     }
     return
    }
    
    if (display.value === "0") {
     display.value = nilai
-   } else if(hasilBaruDitampilkan === true) {
-    display.value = nilai
     hasilBaruDitampilkan = false
+   } else if(hasilBaruDitampilkan === true) {
+        display.value = nilai
+        hasilBaruDitampilkan = false
+
    }else{
     display.value += nilai
    }
@@ -47,7 +50,12 @@ operation.forEach((operator) => {
 
         if(operatorList.includes(lastChar)) {
             display.value = display.value.slice(0, -1) + strOperator
+            hasilBaruDitampilkan = false
             return
+        }
+
+        if(!operatorList.includes(lastChar)) {
+            hasilBaruDitampilkan = false
         }
 
         pushToDisplay(strOperator)
@@ -60,16 +68,25 @@ equal.addEventListener("click", () => {
     const lastChar = display.value.slice(-1)
     if(operatorList.includes(lastChar)) {
         return
-    }
+    }  
 
+    const adaOperator = operatorList.some((op) => display.value.includes(op))
     try {
         const hasil = eval(display.value)
         display.value = String(hasil)
-        hasilBaruDitampilkan = true
+        if(adaOperator) {
+           hasilBaruDitampilkan = true 
+           batasPengunaan += 1
+           limit()
+        }
+        
     } catch {
         display.value = "Error"
         hasilBaruDitampilkan = true
     }
+    
+
+    
 })
 
 
@@ -77,5 +94,22 @@ clear.addEventListener("click", () => {
     display.value = "0"
     hasilBaruDitampilkan = false
 })
+
+let batasPengunaan = 0
+let maxPengunaan = 3
+let kodeRedeem = "anjay"
+
+function limit() {
+    if(batasPengunaan > maxPengunaan) {
+        let kodeUser = prompt("dah limit genk!, masukkan kode untuk melanjutkan")
+        if(kodeUser === kodeRedeem) {
+            maxPengunaan = 100
+            return
+        } else if(kodeUser !== kodeRedeem) {
+            alert("kode salah genk!, silahkan beli langgann untuk mendapatkan kode")
+        }
+        display.value = "0"
+    }
+}
 
 
