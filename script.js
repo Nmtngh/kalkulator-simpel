@@ -103,10 +103,11 @@ function limit() {
     if(batasPengunaan > maxPengunaan) {
         let kodeUser = prompt("dah limit genk!, masukkan kode untuk melanjutkan")
         if(kodeUser === kodeRedeem) {
+            alert("terima kasih sudah berlangganan")
             maxPengunaan = 100
             return
         } else if(kodeUser !== kodeRedeem) {
-            alert("kode salah genk!, silahkan beli langgann untuk mendapatkan kode")
+            alert("kode salah genk!, silahkan beli langganan untuk mendapatkan kode")
         }
         display.value = "0"
     }
