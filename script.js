@@ -25,6 +25,9 @@ function pushToDisplay(nilai) {
    
    if (display.value === "0") {
     display.value = nilai
+   } else if(hasilBaruDitampilkan === true) {
+    display.value = nilai
+    hasilBaruDitampilkan = false
    }else{
     display.value += nilai
    }
