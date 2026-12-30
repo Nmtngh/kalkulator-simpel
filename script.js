@@ -95,6 +95,7 @@ clear.addEventListener("click", () => {
     hasilBaruDitampilkan = false
 })
 
+
 let batasPengunaan = 0
 let maxPengunaan = 3
 let kodeRedeem = "anjay"
